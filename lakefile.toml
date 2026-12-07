@@ -2,11 +2,11 @@ name = "QPainleveChallenges"
 defaultTargets = ["Challenge", "Solution"]
 platformIndependent = true
 
-# This revision contains the cyclic-ray comparison and the merged word API.
+# QPainleve main after the generalized toric, Torelli and cluster restoration.
 [[require]]
 name = "QPainleve"
 git = "https://github.com/q-painleve-lean/QPainleve"
-rev = "afbbf833d803488cd95d62e6188fdfe9c094d2a4"
+rev = "e3924fb14e55ba53884604913494e59dba782463"
 
 [[lean_lib]]
 name = "Challenge"
