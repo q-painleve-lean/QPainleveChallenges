@@ -14,7 +14,7 @@ project:
 repository:
   substantive_formalization:
     id: https://github.com/q-painleve-lean/QPainleve
-    revision: afbbf833d803488cd95d62e6188fdfe9c094d2a4
+    revision: e3924fb14e55ba53884604913494e59dba782463
 
 sources:
   - title: Signed cluster modular groups of anticanonical cycles
