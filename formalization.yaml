@@ -5,8 +5,8 @@ version: "v0.4"
 project:
   name: QPainleveChallenges
   description: >-
-    Lean challenges and reference solutions for the signed cluster modular groups
-    of toric presentations and their signed Picard-lattice isometries.
+    Lean challenges and reference solutions for the signed and unsigned cluster modular groups
+    of toric presentations and their Picard-lattice isometries.
   authors:
     - The QPainleve contributors
   license: Apache-2.0
@@ -25,12 +25,21 @@ sources:
 
 status:
   scope: >-
-    The signed cluster modular group of a toric presentation satisfying the
-    target-pair hypotheses is isomorphic to the signed boundary isometry group.
-    The solution also proves the isomorphism for the four-vertex and
-    one-component examples.
+    For a toric presentation satisfying the target-pair hypotheses, the signed
+    cluster modular group is isomorphic to the signed boundary isometry group,
+    and the unsigned cluster modular group is isomorphic to the boundary rotation
+    group. The solution also proves the signed isomorphism for the four-vertex
+    and one-component examples.
   main_results:
     - declaration: QPainleveChallenge.Toric.nonempty_mulEquiv_signedBoundaryIsometryGroup
+      file: Solution/SignedClusterModularGroup.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: comparator/SignedClusterModularGroup.json
+    - declaration: QPainleveChallenge.Toric.nonempty_mulEquiv_boundaryRotationGroup
       file: Solution/SignedClusterModularGroup.lean
       sorry_count: 0
       axioms:
