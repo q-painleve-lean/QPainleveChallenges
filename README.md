@@ -1,19 +1,18 @@
 # QPainleve Challenges
 
-Each challenge is a single file `Challenge/<Name>.lean` with a configuration
+Each challenge module `Challenge/<Name>.lean` has a configuration
 `comparator/<Name>.json` for [`lake comparator`](https://github.com/leanprover/comparator), which
 is part of Lake since Lean v4.35.0.
 
-A challenge file is the trusted specification: it imports only Tau Ceti and Mathlib, defines
-everything its statement uses, and states the challenge theorem with `sorry`. Reference solutions
-can use the public API of [QPainleve](https://github.com/q-painleve-lean/QPainleve). The Lake
-configuration and manifest pin the library and its dependencies.
+The trusted specification consists of the challenge module and any shared definitions it imports.
+It uses only Tau Ceti and Mathlib and states the challenge theorems with `sorry`. Reference solutions
+can import the shared definitions and use the public API of
+[QPainleve](https://github.com/q-painleve-lean/QPainleve). The Lake configuration and manifest pin
+the library and its dependencies.
 
-To submit a solution, copy the challenge file to `Solution/<Name>.lean` and replace the `sorry` by
-a proof. The proof may import anything, including `QPainleve`. If extra imports affect how the
-copied definitions elaborate, keep the definitions and their original imports in a separate
-solution module. Run comparator from a clean checkout (no `.lake` directory) with `bubblewrap`
-installed:
+To submit a solution, copy the challenge module to `Solution/<Name>.lean` and prove each challenge
+theorem. Keep the import of the shared definitions. With `bubblewrap` installed, run comparator
+from a clean checkout (no `.lake` directory).
 
 ```sh
 lake comparator --config comparator/<Name>.json
@@ -29,8 +28,13 @@ label when one is available.
 
 ## Challenges
 
-* `SignedClusterModularGroup`: for every toric presentation whose surface satisfies the
-  target-pair conditions, the signed cluster modular group of its seed is isomorphic to the group
-  of signed boundary isometries of its Picard lattice.
-  The [solution](Solution/SignedClusterModularGroup.lean) uses the cyclic-ray comparison in
-  `QPainleve.SignedClusterModularGroup.Realization.Presentation.CyclicRays`.
+For every toric presentation with primitive, nef, square-zero total boundary class, prove both
+group isomorphisms in [SignedClusterModularGroup](Challenge/SignedClusterModularGroup.lean).
+
+* The signed cluster modular group is isomorphic to the signed boundary isometry group of the
+  Picard lattice.
+* The unsigned cluster modular group, given by inversion-free loops, is isomorphic to the
+  boundary rotation group of the same lattice.
+
+Both proofs use the same toric presentation in the
+[reference solution](Solution/SignedClusterModularGroup.lean).
